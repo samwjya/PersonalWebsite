@@ -4,163 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samuel Wijaya</title>
-  <meta name="description" content="Samuel Wijaya — data engineering, platform, and MLOps. This site runs on a live analytics pipeline I built.">
+  <meta name="description" content="Samuel Wijaya. CS + math at UIUC, working on data infrastructure and MLOps.">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">Samuel Wijaya</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="how-this-works.html">How it works</a>
-      </nav>
-      <div class="pulse" aria-live="polite">
-        <span class="live-dot" id="live-dot" aria-hidden="true"></span>
-        <svg class="sparkline" id="sparkline" viewBox="0 0 90 18" preserveAspectRatio="none" role="img" aria-label="Visitors, last 30 days"></svg>
-      </div>
-    </div>
-  </header>
+  <main class="page">
+    <header class="intro">
+      <h1>Hi, I'm Samuel.</h1>
+      <p class="sub">CS + math @UIUC</p>
+    </header>
 
-  <main class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">I build data pipelines and the platforms that run them.</h1>
-      <p class="live-caption mono" id="live-caption">telemetry offline</p>
+    <section id="about">
+      <!-- TODO: rewrite in your own words -->
+      <p>I work on data infrastructure and MLOps. I was on the data team at TipTip, and now I'm a research assistant in Prof.&nbsp;Rabbi's lab, building the MLOps side of a spine-surgery project.</p>
+      <p>This page runs on a small analytics pipeline I built.<sup><a href="#fn1" id="fnref1">1</a></sup></p>
+      <p class="elsewhere">
+        <a href="resume.pdf" data-track="resume_download" download>Resume</a>
+        <a href="https://github.com/samwjya" data-track="outbound:github">GitHub</a>
+        <a href="https://www.linkedin.com/in/[handle]" data-track="outbound:linkedin">LinkedIn</a>
+        <a href="mailto:[email]" data-track="outbound:email">Email</a>
+      </p>
     </section>
 
-    <section id="about" class="section">
-      <h2 class="label"><span class="num">01</span> — About</h2>
-      <div class="body">
-        <!-- TODO: replace with your own paragraph -->
-        <p>I'm a student at the University of Illinois Urbana-Champaign working on data engineering, platform, and MLOps. I like systems where the data does something visible: dashboards that update, models that ship, pipelines you can poke at.</p>
-        <p>This site runs on one of those pipelines. Every pageview goes through a Cloudflare Worker into D1, gets rolled up overnight, and comes back as the numbers at the top and bottom of this page. <a href="how-this-works.html">How it works →</a></p>
-      </div>
+    <section id="now">
+      <h2>Now <span class="aside">October 2026</span></h2>
+      <!-- TODO: update monthly -->
+      <p>Building the pipeline behind this site. Writing up the spine-surgery work. Starting on job radar.</p>
     </section>
 
-    <section id="now" class="section">
-      <h2 class="label"><span class="num">02</span> — Now</h2>
-      <div class="body">
-        <!-- TODO: update monthly -->
-        <ul class="now-list">
-          <li><span class="mono dim">building</span> this site's analytics pipeline (Worker → D1 → cron rollups)</li>
-          <li><span class="mono dim">research</span> spine-surgery MLOps in Prof. Rabbi's lab</li>
-          <li><span class="mono dim">next</span> job radar, a live feed of new DE / platform roles</li>
-        </ul>
-        <p class="mono dim small">updated <time datetime="2026-10">Oct 2026</time></p>
-      </div>
+    <section id="experience">
+      <h2>Work</h2>
+      <dl class="entries">
+        <div class="entry">
+          <dt><span>TipTip</span><span class="when">[dates]</span></dt>
+          <dd><em>Data team, AI product.</em> [What you built and what it changed, in a sentence.]</dd>
+        </div>
+        <div class="entry">
+          <dt><span>Prof. Rabbi's Lab, UIUC</span><span class="when">[dates]</span></dt>
+          <dd><em>Research assistant.</em> [What the lab studies and which part is yours.]</dd>
+        </div>
+      </dl>
     </section>
 
-    <section id="experience" class="section">
-      <h2 class="label"><span class="num">03</span> — Experience</h2>
-      <div class="body">
-        <ol class="xp">
-          <li class="xp-item">
-            <img class="xp-logo" src="images/tiptip-logo.jpeg" alt="" width="40" height="40" loading="lazy">
-            <div>
-              <div class="xp-head">
-                <h3>TipTip</h3>
-                <span class="mono dim">[dates]</span>
-              </div>
-              <p class="xp-role mono">Data team · AI product</p>
-              <!-- TODO: one or two concrete outcomes -->
-              <p>[What you built, what it moved. One or two lines with a number in them.]</p>
-            </div>
-          </li>
-          <li class="xp-item">
-            <img class="xp-logo" src="images/uiuc-campus.jpg" alt="" width="40" height="40" loading="lazy">
-            <div>
-              <div class="xp-head">
-                <h3>Research Assistant, Prof. Rabbi's Lab</h3>
-                <span class="mono dim">[dates]</span>
-              </div>
-              <p class="xp-role mono">University of Illinois Urbana-Champaign</p>
-              <p>[What the lab works on, what your part of the spine-surgery MLOps work is.]</p>
-            </div>
-          </li>
-          <!-- images/bca-logo.png is available if you want a BCA entry here -->
-        </ol>
-      </div>
+    <section id="projects">
+      <h2>Things I've made</h2>
+      <dl class="entries">
+        <div class="entry">
+          <dt><a href="#" data-track="project:spine-mlops">Spine-surgery MLOps</a><span class="when">research</span></dt>
+          <dd>[One sentence on the problem.]
+            <span class="flow">clinical data → training → registry → serving</span></dd>
+        </div>
+        <div class="entry">
+          <dt><a href="https://github.com/samwjya" data-track="project:paperrank">PaperRank</a><span class="when">[year]</span></dt>
+          <dd>[One sentence on what it ranks and why.]
+            <span class="flow">ingest → embed → rank → ui</span></dd>
+        </div>
+        <div class="entry">
+          <dt><span>Job radar</span><span class="when">in progress</span></dt>
+          <dd>[One sentence on what it watches.]
+            <span class="flow">scrapers → dedupe → store → feed</span></dd>
+        </div>
+        <div class="entry">
+          <dt><a href="how-this-works.html">This site</a><span class="when">2026</span></dt>
+          <dd>A static page with its own analytics: no cookies, no stored IPs, $0 a month.
+            <span class="flow">browser → worker → d1 → nightly cron</span></dd>
+        </div>
+      </dl>
     </section>
 
-    <section id="projects" class="section">
-      <h2 class="label"><span class="num">04</span> — Projects</h2>
-      <div class="body projects">
-
-        <article class="project">
-          <header>
-            <h3>Spine-surgery MLOps</h3>
-            <span class="mono dim">research</span>
-          </header>
-          <p>[One line: the problem and who it's for.]</p>
-          <!-- TODO: make these boxes match the real system -->
-          <ol class="flow" aria-label="Architecture">
-            <li>Clinical data</li><li>Training</li><li>Registry</li><li>Serving</li>
-          </ol>
-          <p class="links mono"><a href="#" data-track="project:spine-mlops">details →</a></p>
-        </article>
-
-        <article class="project">
-          <header>
-            <h3>PaperRank</h3>
-            <span class="mono dim">side project</span>
-          </header>
-          <p>[One line: what it ranks and why it's useful.]</p>
-          <ol class="flow" aria-label="Architecture">
-            <li>Ingest</li><li>Embed</li><li>Rank</li><li>UI</li>
-          </ol>
-          <p class="links mono"><a href="https://github.com/samwjya" data-track="project:paperrank">github →</a></p>
-        </article>
-
-        <article class="project">
-          <header>
-            <h3>Job radar</h3>
-            <span class="mono dim">in progress</span>
-          </header>
-          <p>[One line: scrapes and filters job postings into a live feed.]</p>
-          <ol class="flow" aria-label="Architecture">
-            <li>Scrapers</li><li>Dedupe</li><li>Store</li><li>Feed</li>
-          </ol>
-          <p class="links mono"><span class="dim">soon</span></p>
-        </article>
-
-        <article class="project">
-          <header>
-            <h3>This site</h3>
-            <span class="mono dim">live</span>
-          </header>
-          <p>A static site with its own analytics pipeline: no cookies, no stored IPs, $0/month.</p>
-          <ol class="flow" aria-label="Architecture">
-            <li>Browser</li><li>Worker</li><li>D1</li><li>Cron</li>
-          </ol>
-          <p class="links mono"><a href="how-this-works.html">how this works →</a></p>
-        </article>
-
-      </div>
-    </section>
-
-    <section id="resume" class="section">
-      <h2 class="label"><span class="num">05</span> — Resume</h2>
-      <div class="body">
-        <p><a class="button mono" href="resume.pdf" data-track="resume_download" download>Download resume (PDF)</a></p>
-        <p class="links mono">
-          <a href="https://github.com/samwjya" data-track="outbound:github">github</a>
-          <a href="https://www.linkedin.com/in/[handle]" data-track="outbound:linkedin">linkedin</a>
-          <a href="mailto:[email]" data-track="outbound:email">email</a>
-        </p>
-      </div>
-    </section>
+    <footer class="notes">
+      <ol>
+        <li id="fn1">
+          <span id="stat-line">The visitor counter isn't connected yet.</span>
+          <svg class="sparkline" id="sparkline" viewBox="0 0 60 12" preserveAspectRatio="none" role="img" aria-label="Visitors, last 30 days"></svg>
+          <span class="live"><span class="live-dot" id="live-dot" aria-hidden="true"></span><span id="live-caption"></span></span>
+          No cookies, no IPs stored. <a href="how-this-works.html">How it works.</a>
+          <a href="#fnref1" class="back" aria-label="Back to text">↩</a>
+        </li>
+      </ol>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner mono">
-      <p id="footer-stats">— visitors · — countries</p>
-      <p><a href="how-this-works.html">how this works →</a></p>
-      <p class="dim">No cookies. No IPs stored.</p>
-    </div>
-  </footer>
 
   <script src="assets/js/telemetry.js" defer></script>
 </body>

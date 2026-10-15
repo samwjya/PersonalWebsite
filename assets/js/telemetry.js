@@ -1,5 +1,5 @@
 // Client side of the site's analytics pipeline.
-// Sends events to the Worker and renders the live bits (sparkline, dot, caption, footer).
+// Sends events to the Worker and fills in the homepage footnote (counts, sparkline, live dot).
 //
 // Expected GET /stats.json shape:
 // {
@@ -18,7 +18,7 @@
   const dot = $("live-dot");
   const spark = $("sparkline");
   const caption = $("live-caption");
-  const footer = $("footer-stats");
+  const statLine = $("stat-line");
   const setCaption = (text) => { if (caption) caption.textContent = text; };
 
   // ---------- ingest ----------
@@ -67,17 +67,17 @@
   };
 
   const ago = (ms) => {
-    const s = Math.max(0, Math.round(ms / 1000));
-    if (s < 60) return `${s}s ago`;
-    const m = Math.round(s / 60);
-    if (m < 60) return `${m}m ago`;
-    const h = Math.round(m / 60);
-    if (h < 48) return `${h}h ago`;
-    return `${Math.round(h / 24)}d ago`;
+    const units = [["day", 86_400_000], ["hour", 3_600_000], ["minute", 60_000]];
+    for (const [name, size] of units) {
+      const n = Math.floor(ms / size);
+      if (n >= 1) return `${n} ${name}${n === 1 ? "" : "s"} ago`;
+    }
+    return "just now";
   };
 
   const drawSparkline = (values) => {
-    const W = 90, H = 18;
+    if (!spark) return;
+    const W = 60, H = 12;
     if (!values.length) {
       spark.innerHTML = `<path class="base" d="M0 ${H - 0.5} H${W}"/>`;
       return;
@@ -87,7 +87,7 @@
     const pts = values.map((v, i) => [i * step, H - 1 - (v / max) * (H - 2)]);
     const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
     const [lx, ly] = pts[pts.length - 1];
-    spark.innerHTML = `<path d="${d}"/><circle cx="${lx}" cy="${ly}" r="1.6"/>`;
+    spark.innerHTML = `<path d="${d}"/><circle cx="${lx}" cy="${ly}" r="1.4"/>`;
     const total = values.reduce((a, b) => a + b, 0);
     spark.setAttribute("aria-label", `${total.toLocaleString()} visitors in the last 30 days`);
   };
@@ -97,23 +97,24 @@
   const render = (s) => {
     drawSparkline((s.daily || []).map((d) => d.visitors));
 
-    const parts = [
-      `${(s.visitors_total ?? 0).toLocaleString()} visitors`,
-      `${(s.countries_total ?? 0).toLocaleString()} countries`,
-    ];
-    if (s.top_click_month) parts.push(`top click this month: ${LABELS[s.top_click_month] || s.top_click_month}`);
-    footer.textContent = parts.join(" · ");
+    const visitors = (s.visitors_total ?? 0).toLocaleString();
+    const countries = (s.countries_total ?? 0).toLocaleString();
+    let line = `${visitors} people from ${countries} ${s.countries_total === 1 ? "country" : "countries"} have visited. Last 30 days:`;
+    if (s.top_click_month) {
+      line = `Most clicked this month: ${LABELS[s.top_click_month] || s.top_click_month}. ` + line;
+    }
+    statLine.textContent = line;
 
     const ev = s.last_event;
     if (!ev) {
-      setCaption("no visits yet");
+      setCaption("");
       return;
     }
     const age = Date.now() - ev.ts;
     const live = age < LIVE_WINDOW_MS;
     setCaption(live
-      ? `someone in ${regionName(ev.country)} just opened ${labelFor(ev)}`
-      : `last visit ${ago(age)}`);
+      ? `Someone in ${regionName(ev.country)} just opened ${labelFor(ev)}.`
+      : `The last visit was ${ago(age)}.`);
     dot.classList.toggle("on", live);
 
     if (lastSeenTs !== null && ev.ts !== lastSeenTs) {
@@ -130,14 +131,16 @@
       if (!res.ok) throw new Error(res.status);
       render(await res.json());
     } catch {
-      setCaption("telemetry offline");
+      statLine.textContent = "The visitor counter is offline right now.";
+      if (spark) spark.innerHTML = "";
+      setCaption("");
     }
   };
 
-  if (!API_BASE) {
-    drawSparkline([]);
-    return;
-  }
+  // Pages without the footnote only send events.
+  if (!statLine) return;
+
+  if (!API_BASE) return;
 
   poll();
   setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);
