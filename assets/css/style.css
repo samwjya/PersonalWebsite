@@ -1,15 +1,21 @@
+/* ---------- fonts (self-hosted so visitors never hit a third party) ---------- */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/plex-sans-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/plex-mono-latin-500-normal.woff2") format("woff2"); }
+
 /* ---------- tokens ---------- */
 :root {
   --paper: #fbf9f4;
   --ink: #1d1b18;
-  --muted: #76716a;
+  --muted: #74706a;
   --hair: #dcd7cd;
   --accent: #8c2f1b;
 
-  --serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-
-  --measure: 34rem;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,8 +37,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1.125rem/1.6 var(--serif);
-  font-kerning: normal;
+  font: 1.0625rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -41,94 +46,124 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--hair);
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
 }
 a:hover { color: var(--accent); text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+h1, h2, h3 { margin: 0; }
 p { margin: 0 0 1rem; }
-code { font-family: var(--mono); font-size: 0.8em; }
+p:last-child { margin-bottom: 0; }
+code { font-family: var(--mono); font-size: 0.85em; }
 
-/* ---------- page ---------- */
+/* ---------- page grid: headings | text | margin notes ---------- */
 .page {
-  max-width: var(--measure);
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 5.5rem 1.25rem 4rem;
+  padding: 6rem clamp(1.25rem, 4vw, 3.5rem) 6rem;
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) minmax(0, 40rem) minmax(12rem, 1fr);
+  column-gap: clamp(2rem, 4vw, 4.5rem);
 }
 
-.intro { margin-bottom: 2.5rem; }
+.intro, section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+section {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hair);
+  row-gap: 1.75rem;
+}
+
+section > h2 { grid-column: 1; }
+section > .main { grid-column: 2; }
+section > .side { grid-column: 3; }
+
+.entry { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
+.entry > .main { grid-column: 1; }
+.entry > .side { grid-column: 2; }
+
+/* ---------- intro ---------- */
+.intro { margin-bottom: 1rem; }
 .intro h1 {
-  margin: 0;
-  font-size: 2.25rem;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  grid-column: 1 / -1;
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 .intro .sub {
-  margin: 0.35rem 0 0;
+  grid-column: 1 / -1;
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.95rem;
   color: var(--muted);
-  font-style: italic;
 }
 
-section { margin-top: 2.75rem; }
-
+/* ---------- type ---------- */
 h2 {
-  margin: 0 0 0.9rem;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.75;
 }
-h2 .aside { font-weight: 400; font-style: italic; color: var(--muted); margin-left: 0.4rem; }
 
-sup { font-size: 0.65em; line-height: 0; }
-sup a { text-decoration: none; color: var(--accent); padding: 0 0.1em; }
-
-.elsewhere { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-
-/* entries with dotted leaders: name ........ date */
-.entries { margin: 0; }
-.entry + .entry { margin-top: 1.4rem; }
-.entry dt {
+h3 {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
 }
-.entry dt::after {
+/* dotted leader: name ........ date */
+h3::after {
   content: "";
   order: 1;
   flex: 1;
   border-bottom: 1px dotted var(--muted);
+  opacity: 0.5;
   transform: translateY(-0.3em);
-  opacity: 0.6;
 }
-.entry .when { order: 2; color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
-.entry dd { margin: 0.2rem 0 0; }
-.entry dd em { color: var(--muted); }
-
-.flow {
-  display: block;
-  margin-top: 0.3rem;
+.when {
+  order: 2;
+  font: 400 0.8125rem var(--mono);
   color: var(--muted);
-  font-size: 0.8rem;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-/* ---------- footnotes ---------- */
-.notes {
-  margin-top: 4rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--hair);
+.main em { font-style: italic; color: var(--muted); }
+
+sup { font-size: 0.7em; line-height: 0; }
+sup a { text-decoration: none; color: var(--accent); padding: 0 0.1em; font-family: var(--mono); }
+
+.elsewhere { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+
+/* ---------- margin notes ---------- */
+.side {
+  margin: 0;
   font-size: 0.875rem;
+  line-height: 1.6;
   color: var(--muted);
 }
-.notes ol { margin: 0; padding-left: 1rem; }
-.notes li { padding-left: 0.25rem; }
-.notes li::marker { color: var(--accent); }
-.notes a { color: var(--ink); }
-.notes .back { text-decoration: none; margin-left: 0.15rem; }
+.side a { color: var(--ink); }
 
-/* word-sized graphic, sits in the sentence */
+.meta, .flow {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  padding-top: 0.15rem;
+}
+
+.note-num {
+  font: 500 0.75rem var(--mono);
+  color: var(--accent);
+  margin-right: 0.3rem;
+}
+
 .sparkline {
   display: inline-block;
   width: 3.75rem;
@@ -159,23 +194,40 @@ sup a { text-decoration: none; color: var(--accent); padding: 0 0.1em; }
 @media (prefers-reduced-motion: reduce) { .live-dot.blink { animation: none; } }
 
 /* ---------- inner pages ---------- */
-.back-home { font-size: 0.95rem; color: var(--muted); text-decoration: none; }
+.back-home {
+  display: block;
+  justify-self: start;
+  grid-column: 1 / -1;
+  margin-bottom: 2.5rem;
+  font: 0.875rem var(--mono);
+  color: var(--muted);
+  text-decoration: none;
+}
 .back-home:hover { color: var(--accent); }
 
-.prose h1 { margin: 2rem 0 0.4rem; font-size: 2rem; font-weight: 400; line-height: 1.2; }
-.prose .sub { color: var(--muted); font-style: italic; margin-bottom: 2rem; }
-.prose ul { margin: 0 0 1rem; padding-left: 1.1rem; }
-.prose li + li { margin-top: 0.4rem; }
-.prose .flow { font-size: 0.85rem; margin: 0 0 1rem; }
+.main ul { margin: 0 0 1rem; padding-left: 1.1rem; }
+.main li + li { margin-top: 0.4rem; }
 
 .table-scroll { overflow-x: auto; }
-.prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
-.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.45rem 0.9rem 0.45rem 0; border-bottom: 1px solid var(--hair); }
-.prose th { font-weight: 400; font-style: italic; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--hair); }
+th { font: 400 0.8125rem var(--mono); color: var(--muted); }
 
-/* ---------- small screens ---------- */
-@media (max-width: 540px) {
-  body { font-size: 1.0625rem; }
-  .page { padding-top: 3.5rem; }
-  .intro h1 { font-size: 1.9rem; }
+/* ---------- narrow screens: one column, notes fall under the text ---------- */
+@media (max-width: 960px) {
+  .page {
+    display: block;
+    max-width: 42rem;
+    padding-top: 3.5rem;
+  }
+  .intro, section, .entry { display: block; }
+  section { margin-top: 3rem; }
+  section > h2 { margin-bottom: 1rem; }
+  .entry + .entry { margin-top: 1.75rem; }
+  .side { margin-top: 0.6rem; }
+  .note {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px dotted var(--hair);
+  }
 }

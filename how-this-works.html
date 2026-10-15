@@ -6,26 +6,33 @@
   <title>How This Works · Samuel Wijaya</title>
   <meta name="description" content="The analytics pipeline behind Samuel Wijaya's site: a Cloudflare Worker, D1, and a nightly cron. No cookies, no stored IPs, $0 a month.">
   <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="assets/fonts/plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <main class="page prose">
+  <main class="page">
     <a class="back-home" href="./">← Samuel Wijaya</a>
 
-    <h1>How this works</h1>
-    <p class="sub">The numbers at the bottom of the homepage are real.</p>
+    <header class="intro">
+      <h1>How this works</h1>
+      <p class="sub">The numbers on the homepage are real.</p>
+    </header>
 
     <section>
       <h2>The flow</h2>
-      <span class="flow">browser → worker (post /e) → d1</span>
-      <span class="flow">nightly cron → daily rollup → worker (get /stats.json) → browser</span>
-      <p>The site is static HTML on GitHub Pages. When a page loads, or someone clicks a project, the resume, or an outbound link, the browser sends one small beacon to a Cloudflare Worker. The Worker checks it, drops bots, and writes a row to D1, which is SQLite.</p>
-      <p>Every night a cron trigger rolls the previous day's events into a <code>daily_rollup</code> table and deletes raw events older than 90&nbsp;days. <code>/stats.json</code> reads history from the rollups and today from the raw events. Responses are cached for about 15 seconds, and the page asks again every 20.</p>
+      <div class="main">
+        <p>The site is static HTML on GitHub Pages. When a page loads, or someone clicks a project, the resume, or an outbound link, the browser sends one small beacon to a Cloudflare Worker. The Worker checks it, drops bots, and writes a row to D1, which is SQLite.</p>
+        <p>Every night a cron trigger rolls the previous day's events into a <code>daily_rollup</code> table and deletes raw events older than 90&nbsp;days. <code>/stats.json</code> reads history from the rollups and today from the raw events. Responses are cached for about 15 seconds, and the page asks again every 20.</p>
+      </div>
+      <div class="side flow">
+        <p>write: browser → worker (POST /e) → d1</p>
+        <p>read: cron → daily_rollup → worker (GET /stats.json) → browser</p>
+      </div>
     </section>
 
     <section>
       <h2>The stack</h2>
-      <div class="table-scroll">
+      <div class="main table-scroll">
         <table>
           <thead><tr><th>Piece</th><th>Choice</th><th>Why</th></tr></thead>
           <tbody>
@@ -40,18 +47,23 @@
 
     <section>
       <h2>Privacy</h2>
-      <ul>
-        <li>No cookies, and no raw IP addresses are stored.</li>
-        <li>Country comes from Cloudflare's edge (<code>request.cf.country</code>). The Worker never looks up location from an IP.</li>
-        <li>Unique visitors are counted with <code>sha256(ip + user_agent + day + salt)</code>. The salt changes daily and old ones are discarded, so a visitor can't be linked across days or traced back.</li>
-        <li>Referrers are kept as hostnames only.</li>
-        <li>The public feed shows country, never city.</li>
-      </ul>
+      <div class="main">
+        <ul>
+          <li>No cookies, and no raw IP addresses are stored.</li>
+          <li>Country comes from Cloudflare's edge (<code>request.cf.country</code>). The Worker never looks up location from an IP.</li>
+          <li>Unique visitors are counted with <code>sha256(ip + user_agent + day + salt)</code>. The salt changes daily and old ones are discarded, so a visitor can't be linked across days or traced back.</li>
+          <li>Referrers are kept as hostnames only.</li>
+          <li>The public feed shows country, never city.</li>
+          <li>Fonts are served from this site, not Google Fonts, so loading the page doesn't contact Google or any other font service.</li>
+        </ul>
+      </div>
     </section>
 
     <section>
       <h2>Cost</h2>
-      <p>Nothing. Everything runs inside free tiers that fail closed: if traffic ever goes over a limit, requests get rejected rather than billed.</p>
+      <div class="main">
+        <p>Nothing. Everything runs inside free tiers that fail closed: if traffic ever goes over a limit, requests get rejected rather than billed.</p>
+      </div>
     </section>
   </main>
 

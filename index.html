@@ -6,6 +6,7 @@
   <title>Samuel Wijaya</title>
   <meta name="description" content="Samuel Wijaya. CS + math at UIUC, working on data infrastructure and MLOps.">
   <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="assets/fonts/plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -16,74 +17,83 @@
     </header>
 
     <section id="about">
-      <!-- TODO: rewrite in your own words -->
-      <p>I work on data infrastructure and MLOps. I was on the data team at TipTip, and now I'm a research assistant in Prof.&nbsp;Rabbi's lab, building the MLOps side of a spine-surgery project.</p>
-      <p>This page runs on a small analytics pipeline I built.<sup><a href="#fn1" id="fnref1">1</a></sup></p>
-      <p class="elsewhere">
-        <a href="resume.pdf" data-track="resume_download" download>Resume</a>
-        <a href="https://github.com/samwjya" data-track="outbound:github">GitHub</a>
-        <a href="https://www.linkedin.com/in/[handle]" data-track="outbound:linkedin">LinkedIn</a>
-        <a href="mailto:[email]" data-track="outbound:email">Email</a>
-      </p>
+      <h2>About</h2>
+      <div class="main">
+        <!-- TODO: rewrite in your own words -->
+        <p>I work on data infrastructure and MLOps. I was on the data team at TipTip, and now I'm a research assistant in Prof.&nbsp;Rabbi's lab, building the MLOps side of a spine-surgery project.</p>
+        <p>This page runs on a small analytics pipeline I built.<sup><a href="#fn1" id="fnref1">1</a></sup></p>
+        <p class="elsewhere">
+          <a href="resume.pdf" data-track="resume_download" download>Resume</a>
+          <a href="https://github.com/samwjya" data-track="outbound:github">GitHub</a>
+          <a href="https://www.linkedin.com/in/[handle]" data-track="outbound:linkedin">LinkedIn</a>
+          <a href="mailto:[email]" data-track="outbound:email">Email</a>
+        </p>
+      </div>
+      <aside class="side note" id="fn1">
+        <span class="note-num">1</span>
+        <span id="stat-line">The visitor counter isn't connected yet.</span>
+        <svg class="sparkline" id="sparkline" viewBox="0 0 60 12" preserveAspectRatio="none" role="img" aria-label="Visitors, last 30 days"></svg>
+        <span class="live"><span class="live-dot" id="live-dot" aria-hidden="true"></span><span id="live-caption"></span></span>
+        No cookies, no IPs stored. <a href="how-this-works.html">How it works.</a>
+      </aside>
     </section>
 
     <section id="now">
-      <h2>Now <span class="aside">October 2026</span></h2>
-      <!-- TODO: update monthly -->
-      <p>Building the pipeline behind this site. Writing up the spine-surgery work. Starting on job radar.</p>
+      <h2>Now</h2>
+      <div class="main">
+        <!-- TODO: update monthly -->
+        <p>Building the pipeline behind this site. Writing up the spine-surgery work. Starting on job radar.</p>
+      </div>
+      <aside class="side meta">October 2026</aside>
     </section>
 
     <section id="experience">
       <h2>Work</h2>
-      <dl class="entries">
-        <div class="entry">
-          <dt><span>TipTip</span><span class="when">[dates]</span></dt>
-          <dd><em>Data team, AI product.</em> [What you built and what it changed, in a sentence.]</dd>
+      <div class="entry">
+        <div class="main">
+          <h3><span>TipTip</span><span class="when">[dates]</span></h3>
+          <p><em>Data team, AI product.</em> [What you built and what it changed, in a sentence.]</p>
         </div>
-        <div class="entry">
-          <dt><span>Prof. Rabbi's Lab, UIUC</span><span class="when">[dates]</span></dt>
-          <dd><em>Research assistant.</em> [What the lab studies and which part is yours.]</dd>
+      </div>
+      <div class="entry">
+        <div class="main">
+          <h3><span>Prof. Rabbi's Lab, UIUC</span><span class="when">[dates]</span></h3>
+          <p><em>Research assistant.</em> [What the lab studies and which part is yours.]</p>
         </div>
-      </dl>
+      </div>
     </section>
 
     <section id="projects">
       <h2>Things I've made</h2>
-      <dl class="entries">
-        <div class="entry">
-          <dt><a href="#" data-track="project:spine-mlops">Spine-surgery MLOps</a><span class="when">research</span></dt>
-          <dd>[One sentence on the problem.]
-            <span class="flow">clinical data → training → registry → serving</span></dd>
+      <div class="entry">
+        <div class="main">
+          <h3><a href="#" data-track="project:spine-mlops">Spine-surgery MLOps</a><span class="when">research</span></h3>
+          <p>[One sentence on the problem.]</p>
         </div>
-        <div class="entry">
-          <dt><a href="https://github.com/samwjya" data-track="project:paperrank">PaperRank</a><span class="when">[year]</span></dt>
-          <dd>[One sentence on what it ranks and why.]
-            <span class="flow">ingest → embed → rank → ui</span></dd>
+        <p class="side flow">clinical data → training → registry → serving</p>
+      </div>
+      <div class="entry">
+        <div class="main">
+          <h3><a href="https://github.com/samwjya" data-track="project:paperrank">PaperRank</a><span class="when">[year]</span></h3>
+          <p>[One sentence on what it ranks and why.]</p>
         </div>
-        <div class="entry">
-          <dt><span>Job radar</span><span class="when">in progress</span></dt>
-          <dd>[One sentence on what it watches.]
-            <span class="flow">scrapers → dedupe → store → feed</span></dd>
+        <p class="side flow">ingest → embed → rank → ui</p>
+      </div>
+      <div class="entry">
+        <div class="main">
+          <h3><span>Job radar</span><span class="when">in progress</span></h3>
+          <p>[One sentence on what it watches.]</p>
         </div>
-        <div class="entry">
-          <dt><a href="how-this-works.html">This site</a><span class="when">2026</span></dt>
-          <dd>A static page with its own analytics: no cookies, no stored IPs, $0 a month.
-            <span class="flow">browser → worker → d1 → nightly cron</span></dd>
+        <p class="side flow">scrapers → dedupe → store → feed</p>
+      </div>
+      <div class="entry">
+        <div class="main">
+          <h3><a href="how-this-works.html">This site</a><span class="when">2026</span></h3>
+          <p>A static page with its own analytics: no cookies, no stored IPs, $0 a month.</p>
         </div>
-      </dl>
+        <p class="side flow">browser → worker → d1 → nightly cron</p>
+      </div>
     </section>
-
-    <footer class="notes">
-      <ol>
-        <li id="fn1">
-          <span id="stat-line">The visitor counter isn't connected yet.</span>
-          <svg class="sparkline" id="sparkline" viewBox="0 0 60 12" preserveAspectRatio="none" role="img" aria-label="Visitors, last 30 days"></svg>
-          <span class="live"><span class="live-dot" id="live-dot" aria-hidden="true"></span><span id="live-caption"></span></span>
-          No cookies, no IPs stored. <a href="how-this-works.html">How it works.</a>
-          <a href="#fnref1" class="back" aria-label="Back to text">↩</a>
-        </li>
-      </ol>
-    </footer>
   </main>
 
   <script src="assets/js/telemetry.js" defer></script>
